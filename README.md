@@ -1,0 +1,57 @@
+# 至美校园 · CloudLHSY
+
+[在线漫游](https://cloud.lhsy.online/) · [提交问题](https://github.com/zhanjhn-studio/cloudlhsy/issues) · [构建记录](https://github.com/zhanjhn-studio/cloudlhsy/actions)
+
+这是由 ZHANJHN 工作室维护的至美校园三维漫游前端。项目使用 Babylon.js、Earcut 和 esbuild，在浏览器里提供分层浏览、步行、集章和计时路线。
+
+## 本地运行
+
+需要 Node.js 22、npm 和 Python 3。克隆后执行以下命令。
+
+```sh
+git clone https://github.com/zhanjhn-studio/cloudlhsy.git
+cd cloudlhsy
+npm ci
+npm run build
+npm test
+npm run preview
+```
+
+打开 http://127.0.0.1:18957/ 。Windows 如果只有 `py` 启动器，可以用 `py -3 -m http.server 18957 -b 127.0.0.1 -d web`。修改源码后重新构建并刷新页面。
+
+模型数据随仓库提供，构建无需原始 CAD 文件或服务器账号。页面会尝试读取账号站已公开的模型修改，读取失败时使用仓库中的基础模型。统一登录、在线建模后台和私有部署配置单独维护。
+
+## 源码导览
+
+| 位置 | 用途 |
+| --- | --- |
+| `cadmodel/main.js`、`stage.js` | 页面交互、相机和场景 |
+| `cadmodel/world.js`、`structure.js`、`geometry.js` | 建筑和通行逻辑 |
+| `cadmodel/sheets.json`、`grid.json`、`curves.json` | 构建使用的几何数据 |
+| `lap.js`、`cadmodel/explore.js` | 计时路线和探索 |
+| `web/index.html`、`web/style.css`、`cadmodel/study.css` | 访客页面和样式 |
+
+## 成员与 Agent 协作
+
+有写入权限的成员从最新主分支创建自己的分支。其他贡献者先 Fork，在自己的仓库推送后向本仓库提 PR。
+
+```sh
+git switch main
+git pull --ff-only
+git switch -c feat/campus-navigation
+# 修改代码后执行检查
+npm run build
+npm test
+git add -p
+git commit -m "完善楼层导航"
+git push -u origin HEAD
+gh pr create --base main --fill
+```
+
+也可以在 GitHub 网页创建 Pull Request。请在说明里写清改动区域、验证结果和对移动端的影响。Agent 的具体约定见 [AGENTS.md](AGENTS.md)。
+
+## 审核与发布
+
+PR 触发构建和测试。维护者检查变化和测试结果后再合并。主分支构建成功后，在 Actions 中下载对应提交的 `campus-web-提交号` 静态包。发布前核对版本、备份线上文件并由管理员部署。开发分支和 PR 不直接更新正式站点。
+
+项目许可见 [LICENSE](LICENSE)。构建时会将依赖声明写入 `web/licenses-v6.txt`。
