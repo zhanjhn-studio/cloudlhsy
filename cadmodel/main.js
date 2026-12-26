@@ -27,16 +27,10 @@ $('aerial').insertAdjacentHTML('afterbegin',icon('air'));
 const PI=Math.PI,clamp=(x,a,b)=>Math.min(b,Math.max(x,a)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode='home',evening=false,sound=false,audio,timer,dragging=false;
 const mobile=matchMedia('(pointer:coarse)').matches;
-let published=null;
-if(location.hostname==='cloud.lhsy.online'){
- try{
-  const r=await fetch('https://account.zhanjhn.cn/campus-live.php',{credentials:'omit',signal:AbortSignal.timeout(5000)});
-  const doc=await r.json();
-  if(r.ok&&doc.base==='zhimei-81'&&Array.isArray(doc.items)&&Array.isArray(doc.hidden)){
-   published=doc;loadPublished(doc)
-  }
- }catch{console.warn('未能获取建模更新，已使用内置校园。')}
-}
+import snapshot from './published.json';
+import {resolvePublished} from './published.js';
+const published=await resolvePublished(snapshot,location.hostname,fetch);
+loadPublished(published);
 const stage=setup(canvas,mobile),{scene,engine,cam,stars,hemi,webgl}=stage;
 if(published?.items.length)parts(scene,published,true);
 const focus=new Vector3(55,7,40);
