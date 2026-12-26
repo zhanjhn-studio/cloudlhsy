@@ -1,0 +1,12 @@
+node_modules/
+web/campus-v*.js
+web/campus-v*.css
+web/licenses-v6.txt
+.env*
+*.dwg
+*.dxf
+*.zip
+*.pem
+*.key
+*.log
+.DS_Store

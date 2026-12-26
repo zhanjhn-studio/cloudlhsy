@@ -1,0 +1,17 @@
+{
+  "name": "zhimei-campus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node cadmodel/build.mjs",
+    "test": "node cadmodel/check.mjs && node cadmodel/check-originals.mjs",
+    "preview": "python -m http.server 18957 -b 127.0.0.1 -d web"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.40.0",
+    "earcut": "3.2.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

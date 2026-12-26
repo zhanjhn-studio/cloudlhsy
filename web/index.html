@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#9cdbff"><title>至美校园 · 深圳市龙华区实验学校教育集团至美校区</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="campus-v9.css">
+
+<link rel="preconnect" href="https://account.zhanjhn.cn" crossorigin>
+</head><body data-mode="home">
+<canvas id="scene" aria-label="至美校区三维场景"></canvas>
+<canvas id="ink" hidden aria-hidden="true"></canvas>
+<div class="shade"></div>
+<header><button id="home" aria-label="返回首页"><img src="mark.svg" alt=""><span>龙华区实验学校<small>深圳 · 至美校区</small></span></button>
+<div class="bar">
+<button id="about">关于</button>
+<button id="time" title="切换日景和黄昏" aria-label="切换日景和黄昏"></button>
+<button id="sound" title="音效" aria-label="音效" aria-pressed="false"></button>
+<button id="full" title="全屏" aria-label="全屏"></button>
+<button id="help" title="操作帮助" aria-label="操作帮助"></button>
+</div></header>
+<div id="loading"><img src="mark.svg" alt="">正在搭建校园…</div>
+<div id="intro" hidden>
+<div class="eyebrow"><i></i> ZHIMEI CAMPUS <b>3D</b></div>
+<h1>至美校园<svg viewBox="0 0 72 64"><path d="M18 38Q24 17 22 8M34 45Q44 28 56 23M40 57L65 55"/></svg></h1>
+<p>走过教学长廊，去楼顶的蓝色跑道吹吹风。</p>
+<div class="actions"><button id="play" class="primary"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></svg>进入校园</button><button id="aerial">自由鸟瞰</button><button id="layers">分层看楼</button></div>
+<div class="links"><button id="credit"><img src="zhanjhn.png" alt="">zhanjhn 工作室维护</button><button id="below">地下探索 ↓</button><a id="modelLink" href="https://account.zhanjhn.cn/campus.php" title="使用 zhanjhn 统一账号登录，仅管理员可编辑">校园建模 ↗</a></div>
+</div>
+<div id="hint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>拖动旋转 · 缩放查看</div>
+<div id="hud" hidden>
+<button id="mapBtn" aria-label="打开校园地图"><canvas id="mini" width="300" height="215"></canvas><span><b id="where"></b><i>地图</i></span></button>
+<button id="lap" hidden title="开始或结束计时跑">⚑　计时跑</button><button id="book" aria-label="校园集章"><strong>✦</strong><span id="count">0 / 12</span></button>
+<div id="controls"><button id="switch"></button><button id="lift"></button><button id="reset" aria-label="回到校门" title="回到校门"></button></div>
+
+<button id="ride" hidden>↕　楼梯换层　E</button><div id="instructions"></div>
+<div id="stick"><i></i></div><button id="jump" aria-label="跳跃"></button>
+<div id="center"></div>
+</div>
+<div id="study" hidden>
+ <div class="identity"><strong id="levelName"></strong><small id="sheet"></small></div>
+ <div id="tools"><button id="zoomIn" aria-label="放大">＋</button><button id="zoomOut" aria-label="缩小">−</button><button id="centerView" aria-label="重新居中">◎</button></div>
+ <footer><div class="basenote">拖动旋转 · 双指或滚轮缩放 · 点击楼板进入</div><div id="floors"></div>
+ <div class="studyActions"><button id="exitStudy">校园全景</button><button id="flat">正上方</button><button id="goInside">进入本层 →</button></div></footer>
+</div>
+
+<div id="toast" role="status" hidden></div>
+<dialog id="panel"><div class="head"><h2 id="headline"></h2><button id="close" aria-label="关闭"></button></div><div id="contents"></div></dialog>
+<script type="module" src="campus-v10.js"></script>
+</body></html>
