@@ -46,6 +46,8 @@ npm run preview
 
 ## 成员与 Agent 协作
 
+维护者使用工作室的 `zhanjhn-codex[bot]` 提交 AI 辅助修改时，提交说明会包含 `Assisted-by: OpenAI Codex`。机器人只向开发分支推送，变更仍需通过测试和人工审核。个人提交请保留自己的 Git 署名。
+
 有写入权限的成员从最新主分支创建自己的分支。其他贡献者先 Fork，在自己的仓库推送后向本仓库提 PR。
 
 ```sh
