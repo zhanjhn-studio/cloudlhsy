@@ -4,6 +4,15 @@
 
 这是由 ZHANJHN 工作室维护的至美校园三维漫游前端。项目使用 Babylon.js、Earcut 和 esbuild，在浏览器里提供分层浏览、步行、集章和计时路线。
 
+## 维护与贡献
+
+| 团队与工具 | 在项目中的工作 |
+| --- | --- |
+| <img src="https://avatars.githubusercontent.com/u/316622745?v=4" width="28" alt=""> [ZHANJHN Studio](https://github.com/zhanjhn-studio) | 维护校园模型与网站，审核代码并发布版本。 |
+| <img src="https://avatars.githubusercontent.com/u/14957082?v=4" width="28" alt=""> [OpenAI Codex](https://openai.com/codex/) | 协助开发在线模型的离线加载功能，编写模型版本选择和启动测试。 |
+
+欢迎一起完善校园。发现楼梯走不通或构件位置有误时，请在 [Issue](https://github.com/zhanjhn-studio/cloudlhsy/issues/new) 里附上楼层、附近地标和复现步骤。也可以查看[贡献者名单](https://github.com/zhanjhn-studio/cloudlhsy/graphs/contributors)或阅读[协作指南](#成员与-agent-协作)。
+
 ## 本地运行
 
 需要 Node.js 22、npm 和 Python 3。克隆后执行以下命令。
@@ -36,6 +45,8 @@ npm run preview
 | `web/index.html`、`web/style.css`、`cadmodel/study.css` | 访客页面和样式 |
 
 ## 成员与 Agent 协作
+
+维护者使用工作室的 `zhanjhn-codex[bot]` 提交 AI 辅助修改时，提交说明会包含 `Assisted-by: OpenAI Codex`。机器人只向开发分支推送，变更仍需通过测试和人工审核。个人提交请保留自己的 Git 署名。
 
 有写入权限的成员从最新主分支创建自己的分支。其他贡献者先 Fork，在自己的仓库推送后向本仓库提 PR。
 
