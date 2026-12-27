@@ -4,6 +4,15 @@
 
 这是由 ZHANJHN 工作室维护的至美校园三维漫游前端。项目使用 Babylon.js、Earcut 和 esbuild，在浏览器里提供分层浏览、步行、集章和计时路线。
 
+## 维护与贡献
+
+| 团队与工具 | 在项目中的工作 |
+| --- | --- |
+| <img src="https://avatars.githubusercontent.com/u/316622745?v=4" width="28" alt=""> [ZHANJHN Studio](https://github.com/zhanjhn-studio) | 维护校园模型与网站，审核代码并发布版本。 |
+| <img src="https://avatars.githubusercontent.com/u/14957082?v=4" width="28" alt=""> [OpenAI Codex](https://openai.com/codex/) | 协助开发在线模型的离线加载功能，编写模型版本选择和启动测试。 |
+
+欢迎一起完善校园。发现楼梯走不通或构件位置有误时，请在 [Issue](https://github.com/zhanjhn-studio/cloudlhsy/issues/new) 里附上楼层、附近地标和复现步骤。也可以查看[贡献者名单](https://github.com/zhanjhn-studio/cloudlhsy/graphs/contributors)或阅读[协作指南](#成员与-agent-协作)。
+
 ## 本地运行
 
 需要 Node.js 22、npm 和 Python 3。克隆后执行以下命令。
